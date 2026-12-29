@@ -6,6 +6,7 @@ import { useNetworkStore } from '../store/network.store';
 import { useOrdersStore } from '../store/orders.store';
 import { useProductsStore } from '../store/products.store';
 import { useAuthStore } from '../store/auth.store';
+import { BRAND_PALETTE } from '../context/ThemeContext';
 
 const RETRY_INTERVAL_MS = 10000;
 
@@ -114,10 +115,10 @@ export const OfflineStatusBanner: React.FC = () => {
   };
 
   const bgColor = !isOnline
-    ? '#B91C1C'
+    ? BRAND_PALETTE.semantic.error
     : isSyncingPending
-    ? '#2563EB'
-    : '#D97706';
+    ? BRAND_PALETTE.semantic.info
+    : BRAND_PALETTE.semantic.warning;
 
   return (
     <View style={[styles.banner, { backgroundColor: bgColor, paddingTop: Math.max(insets.top, 6) }]}>

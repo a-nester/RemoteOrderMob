@@ -66,6 +66,7 @@ export interface HeaderAction {
 
 interface ScreenHeaderProps {
   title: string;
+  titleNode?: React.ReactNode;
   subtitle?: string;
   onBack?: () => void;
   actions?: HeaderAction[];
@@ -74,6 +75,7 @@ interface ScreenHeaderProps {
 
 export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
   title,
+  titleNode,
   subtitle,
   onBack,
   actions = [],
@@ -105,9 +107,13 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
           </TouchableOpacity>
         )}
         <View style={styles.titleWrap}>
-          <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
-            {title}
-          </Text>
+          {titleNode ? (
+            titleNode
+          ) : (
+            <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
+              {title}
+            </Text>
+          )}
           {subtitle ? (
             <Text style={[styles.subtitle, { color: colors.text }]} numberOfLines={1}>
               {subtitle}

@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useAuthStore } from '../store/auth.store';
 import { useTheme } from '../context/ThemeContext';
+import { BrandLogo } from '../components/BrandLogo';
 
 export default function LoginScreen() {
   const login = useAuthStore((s) => s.login);
@@ -45,8 +46,10 @@ export default function LoginScreen() {
       style={[styles.container, { backgroundColor: colors.background }]}
     >
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-        <Text style={[styles.brand, { color: colors.primary }]}>RemoteOrder CRM</Text>
-        <Text style={[styles.subtitle, { color: colors.text }]}>Вхід у систему</Text>
+        <View style={styles.brandWrap}>
+          <BrandLogo variant="mobile" badge="MOBILE" size="lg" />
+        </View>
+        <Text style={[styles.subtitle, { color: colors.textMuted }]}>Вхід у систему</Text>
 
         {error ? <Text style={styles.error}>{error}</Text> : null}
 
@@ -113,16 +116,14 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
   },
-  brand: {
-    fontSize: 24,
-    fontWeight: '800',
-    textAlign: 'center',
+  brandWrap: {
+    alignItems: 'center',
+    marginBottom: 6,
   },
   subtitle: {
-    fontSize: 15,
-    opacity: 0.7,
+    fontSize: 14,
     textAlign: 'center',
-    marginTop: 4,
+    marginTop: 2,
     marginBottom: 24,
   },
   input: {

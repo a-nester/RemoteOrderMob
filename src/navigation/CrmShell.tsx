@@ -28,6 +28,7 @@ import {
 } from './crmNavigation';
 import { ScreenHeader, WindowSafeAreaContext } from '../components/crm/ScreenHeader';
 import { WorkspaceTabStrip, QuickLaunchItem } from '../components/crm/WorkspaceTabStrip';
+import { BrandLogo } from '../components/BrandLogo';
 
 // Existing mobile screens (preserving offline SQLite flows)
 import CollectionPlannerScreen from '../screens/common/CollectionPlannerScreen';
@@ -799,7 +800,8 @@ export default function CrmShell() {
       return (
         <View style={{ flex: 1, backgroundColor: colors.background }}>
           <ScreenHeader
-            title="RemoteOrder CRM"
+            title="RemoteOrder"
+            titleNode={<BrandLogo variant="mobile" badge="MOBILE" size="sm" />}
             subtitle={user?.email}
             actions={[
               {

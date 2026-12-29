@@ -1,15 +1,21 @@
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from "react-native";
 import { useAuthStore } from "../../store/auth.store";
 import { useOrdersStore } from "../../store/orders.store";
+import { useTheme, BRAND_PALETTE } from "../../context/ThemeContext";
 import { useEffect, useState } from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
 import CreateOrderScreen from "./CreateOrderScreen";
 import ProductsScreen from "../common/ProductsScreen";
+import { BrandLogo } from "../../components/BrandLogo";
 
 type Screen = "menu" | "products";
 
 export default function ClientHomeScreen() {
   const logout = useAuthStore((s) => s.logout);
   const user = useAuthStore((s) => s.user);
+  const { colors, isDark } = useTheme();
+  const insets = useSafeAreaInsets();
   const [currentScreen, setCurrentScreen] = useState<Screen>("menu");
 
   const orders = useOrdersStore((s) => s.orders);
@@ -24,45 +30,90 @@ export default function ClientHomeScreen() {
   }
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Client Home</Text>
-
-      <Text style={styles.text}>
-        Вітаю{user?.email ? `, ${user.email}` : ""}
-      </Text>
+    <ScrollView
+      style={[styles.container, { backgroundColor: colors.background }]}
+      contentContainerStyle={[
+        styles.content,
+        { paddingTop: Math.max(insets.top + 12, 20) },
+      ]}
+    >
+      {/* RemoteOrder Client B2B Portal Header (Teal-Emerald identity) */}
+      <View
+        style={[
+          styles.headerCard,
+          {
+            backgroundColor: colors.card,
+            borderColor: colors.border,
+            borderTopColor: BRAND_PALETTE.client.primary,
+          },
+        ]}
+      >
+        <BrandLogo variant="client" badge="CLIENT" size="md" />
+        <Text style={[styles.greeting, { color: colors.textMuted }]}>
+          Вітаю{user?.email ? `, ${user.email}` : ""}
+        </Text>
+      </View>
 
       <TouchableOpacity
-        style={styles.menuItem}
+        style={[
+          styles.menuItem,
+          {
+            backgroundColor: BRAND_PALETTE.client.primary,
+          },
+        ]}
+        activeOpacity={0.82}
         onPress={() => setCurrentScreen("products")}
       >
-        <Text style={styles.menuItemText}>🛍 Каталог товарів</Text>
+        <Ionicons name="cube-outline" size={20} color="#FFFFFF" />
+        <Text style={styles.menuItemText}>Каталог товарів</Text>
       </TouchableOpacity>
 
       <CreateOrderScreen />
 
-      <Text style={styles.subtitle}>My Orders:</Text>
+      <Text style={[styles.subtitle, { color: colors.text }]}>Мої замовлення</Text>
 
       {orders.length === 0 ? (
-        <Text style={styles.emptyText}>No orders yet</Text>
+        <Text style={[styles.emptyText, { color: colors.textMuted }]}>
+          Замовлень ще немає
+        </Text>
       ) : (
         orders.map((o) => (
-          <View key={o.id} style={styles.order}>
-            <Text style={styles.orderId}>Order #{o.id.slice(0, 8)}</Text>
+          <View
+            key={o.id}
+            style={[
+              styles.order,
+              { backgroundColor: colors.card, borderColor: colors.border },
+            ]}
+          >
+            <Text style={[styles.orderId, { color: colors.text }]}>
+              Замовлення #{o.id.slice(0, 8)}
+            </Text>
             <View style={styles.row}>
-               <Text>Status:</Text>
-               <Text style={[styles.status, { color: getStatusColor(o.status) }]}>
-                 {o.status}
-               </Text>
+              <Text style={{ color: colors.textMuted }}>Статус:</Text>
+              <Text style={[styles.status, { color: getStatusColor(o.status) }]}>
+                {o.status}
+              </Text>
             </View>
-            <Text style={styles.date}>
+            <Text style={[styles.date, { color: colors.textMuted }]}>
               {new Date(o.createdAt).toLocaleDateString()}
             </Text>
           </View>
         ))
       )}
 
-      <TouchableOpacity style={styles.logout} onPress={logout}>
-        <Text style={styles.logoutText}>Log out</Text>
+      <TouchableOpacity
+        style={[
+          styles.logout,
+          {
+            backgroundColor: isDark ? "rgba(220,38,38,0.18)" : "#FEE2E2",
+            borderColor: isDark ? "#7F1D1D" : "#FECACA",
+          },
+        ]}
+        onPress={logout}
+      >
+        <Text style={[styles.logoutText, { color: BRAND_PALETTE.semantic.error }]}>
+          Вийти
+        </Text>
       </TouchableOpacity>
     </ScrollView>
   );
@@ -70,70 +121,65 @@ export default function ClientHomeScreen() {
 
 function getStatusColor(status: string) {
   switch (status) {
-    case "new": return "blue";
-    case "in_progress": return "orange";
-    case "done": return "green";
-    default: return "gray";
+    case "new":
+      return BRAND_PALETTE.semantic.info;
+    case "in_progress":
+      return BRAND_PALETTE.semantic.warning;
+    case "done":
+      return BRAND_PALETTE.semantic.success;
+    default:
+      return "#64748B";
   }
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
   },
   content: {
     padding: 16,
     paddingBottom: 40,
   },
-  title: {
-    fontSize: 26,
-    fontWeight: "700",
-    marginBottom: 8,
-    color: "#111",
+  headerCard: {
+    padding: 16,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderTopWidth: 3,
+    marginBottom: 16,
+    gap: 6,
   },
-  text: {
-    fontSize: 16,
-    marginBottom: 24,
-    color: "#444",
+  greeting: {
+    fontSize: 14,
   },
   menuItem: {
-    backgroundColor: "#F3F4F6",
-    padding: 16,
+    flexDirection: "row",
+    gap: 8,
+    padding: 15,
     borderRadius: 12,
-    marginBottom: 24,
+    marginBottom: 20,
     alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#E5E7EB",
+    justifyContent: "center",
   },
   menuItemText: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: "#000",
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#FFFFFF",
   },
   subtitle: {
-    fontSize: 20,
-    fontWeight: "600",
+    fontSize: 18,
+    fontWeight: "700",
     marginTop: 24,
     marginBottom: 12,
-    color: "#111",
   },
   order: {
     padding: 16,
     borderWidth: 1,
-    borderColor: "#E5E7EB",
     borderRadius: 12,
     marginBottom: 12,
-    backgroundColor: "#fff",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
   },
   orderId: {
-    fontWeight: "bold",
-    fontSize: 16,
+    fontWeight: "700",
+    fontSize: 15,
     marginBottom: 4,
   },
   row: {
@@ -142,27 +188,24 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   status: {
-    fontWeight: "600",
+    fontWeight: "700",
     textTransform: "capitalize",
   },
   date: {
     fontSize: 12,
-    color: "#888",
   },
   emptyText: {
-    color: "#888",
     fontStyle: "italic",
   },
   logout: {
     marginTop: 32,
-    padding: 16,
-    backgroundColor: "#EF4444",
+    padding: 14,
     borderRadius: 12,
+    borderWidth: 1,
   },
   logoutText: {
-    color: "#fff",
     textAlign: "center",
-    fontSize: 16,
-    fontWeight: "600",
+    fontSize: 15,
+    fontWeight: "700",
   },
 });
