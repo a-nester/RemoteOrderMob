@@ -67,6 +67,17 @@ export default function OrderDetailsScreen({ orderId }: { orderId: string }) {
     loadOrder();
   }, [loadOrder]);
 
+  useEffect(() => {
+    if (order) {
+      const label = order.docNumber
+        ? `Зам. №${order.docNumber}`
+        : order.counterpartyName
+        ? `Зам. ${order.counterpartyName}`
+        : `Зам. #${order.id.slice(0, 6)}`;
+      nav.setTabMeta({ title: label });
+    }
+  }, [order?.docNumber, order?.counterpartyName, order?.id]);
+
   const handleStatusChange = async (status: OrderStatus) => {
     if (!order) return;
     setBusy(true);

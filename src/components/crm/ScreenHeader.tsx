@@ -35,7 +35,7 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
       style={[
         styles.container,
         {
-          paddingTop: Math.max(insets.top, 12) + 6,
+          paddingTop: insets.top > 0 ? insets.top + 6 : 10,
           backgroundColor: colors.card,
           borderBottomColor: colors.border,
         },

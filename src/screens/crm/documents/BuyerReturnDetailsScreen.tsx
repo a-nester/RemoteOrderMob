@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../context/ThemeContext';
-import { useCrmNav } from '../../../navigation/crmNavigation';
+import { useCrmNav, useTabFocus } from '../../../navigation/crmNavigation';
 import { buyerReturnService, BuyerReturn } from '../../../services/buyerReturn.service';
 import { getErrorMessage } from '../../../services/api.client';
 import { formatDateTime, formatMoney } from '../../../utils/price.utils';
@@ -32,6 +32,16 @@ export default function BuyerReturnDetailsScreen({ id }: { id: string }) {
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    if (doc?.number) {
+      nav.setTabMeta({ title: `Пов. №${doc.number}` });
+    }
+  }, [doc?.number]);
+
+  useTabFocus(() => {
+    load();
+  });
 
   if (loading) {
     return (

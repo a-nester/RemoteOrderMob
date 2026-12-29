@@ -11,7 +11,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../context/ThemeContext';
 import { useAuthStore, hasUserAccess } from '../../../store/auth.store';
-import { useCrmNav } from '../../../navigation/crmNavigation';
+import { useCrmNav, useTabFocus } from '../../../navigation/crmNavigation';
 import { RealizationService } from '../../../services/realization.service';
 import { getErrorMessage } from '../../../services/api.client';
 import { Realization, TtnPresetsResponse } from '../../../types/realization';
@@ -81,6 +81,16 @@ export default function RealizationDetailsScreen({ id }: Props) {
   useEffect(() => {
     loadDoc();
   }, [loadDoc]);
+
+  useEffect(() => {
+    if (doc?.number) {
+      nav.setTabMeta({ title: `Реал. №${doc.number}` });
+    }
+  }, [doc?.number]);
+
+  useTabFocus(() => {
+    loadDoc();
+  });
 
   const handlePost = async () => {
     if (!doc) return;

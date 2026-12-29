@@ -12,7 +12,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../context/ThemeContext';
 import { useAuthStore, hasUserAccess } from '../../../store/auth.store';
-import { useCrmNav } from '../../../navigation/crmNavigation';
+import { useCrmNav, useTabFocus } from '../../../navigation/crmNavigation';
 import { RealizationService } from '../../../services/realization.service';
 import { getErrorMessage } from '../../../services/api.client';
 import { Realization } from '../../../types/realization';
@@ -82,6 +82,10 @@ export default function RealizationsListScreen() {
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  useTabFocus(() => {
+    loadData(true);
+  });
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
