@@ -20,6 +20,7 @@ import {
 import { Counterparty } from '../../../types/counterparty';
 import { formatMoney, toIsoDate } from '../../../utils/price.utils';
 import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { DatePickerField } from '../../../components/crm/DatePickerField';
 import { SearchBar } from '../../../components/crm/SearchBar';
 import { StatusBadge } from '../../../components/crm/StatusBadge';
 import { SelectField, LoadingState } from '../../../components/crm/CrmUI';
@@ -264,15 +265,14 @@ export default function ClientPriceDocumentEditorScreen({ id }: { id?: string })
               />
 
               <View style={{ flexDirection: 'row', gap: 8 }}>
-                <View style={{ flex: 1 }}>
-                  <Text style={[styles.label, { color: colors.text }]}>Дата</Text>
-                  <TextInput
-                    value={docDate}
-                    editable={!isReadOnly}
-                    onChangeText={setDocDate}
-                    style={[styles.input, { color: colors.text, borderColor: colors.border }]}
-                  />
-                </View>
+                <DatePickerField
+                  label="Дата"
+                  value={docDate}
+                  disabled={isReadOnly}
+                  onChange={setDocDate}
+                  compact
+                  style={{ flex: 1 }}
+                />
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.label, { color: colors.text }]}>Крок округлення</Text>
                   <TextInput

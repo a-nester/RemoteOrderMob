@@ -20,6 +20,7 @@ import { ScreenHeader } from '../../../components/crm/ScreenHeader';
 import { SearchBar } from '../../../components/crm/SearchBar';
 import { EmptyState, LoadingState, KpiCard } from '../../../components/crm/CrmUI';
 import { PickerModal } from '../../../components/crm/PickerModal';
+import { DatePickerField } from '../../../components/crm/DatePickerField';
 
 export default function StockBalancesReportScreen() {
   const { colors, isDark } = useTheme();
@@ -106,18 +107,12 @@ export default function StockBalancesReportScreen() {
         </View>
 
         <View style={styles.rowGap}>
-          <TextInput
+          <DatePickerField
             value={date}
-            onChangeText={setDate}
-            placeholder="РРРР-ММ-ДД"
-            style={[
-              styles.dateInput,
-              {
-                color: colors.text,
-                borderColor: colors.border,
-                backgroundColor: colors.card,
-              },
-            ]}
+            onChange={setDate}
+            placeholder="Дата"
+            compact
+            style={{ width: 145 }}
           />
           <TouchableOpacity
             style={[styles.selectChip, { backgroundColor: colors.card, borderColor: colors.border }]}

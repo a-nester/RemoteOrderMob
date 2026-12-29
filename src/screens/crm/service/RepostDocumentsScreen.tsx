@@ -14,6 +14,7 @@ import { useCrmNav } from '../../../navigation/crmNavigation';
 import { RepostService } from '../../../services/repost.service';
 import { getErrorMessage } from '../../../services/api.client';
 import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { DatePickerField } from '../../../components/crm/DatePickerField';
 
 const DOC_TYPES = [
   { key: 'REALIZATION', label: 'Реалізації' },
@@ -133,32 +134,26 @@ export default function RepostDocumentsScreen() {
           <Text style={[styles.sectionTitle, { color: colors.text }]}>Параметри</Text>
 
           <View style={{ flexDirection: 'row', gap: 8 }}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.label}>Дата з (опц.)</Text>
-              <TextInput
-                value={startDate}
-                onChangeText={setStartDate}
-                placeholder="РРРР-ММ-ДД"
-                placeholderTextColor="#9CA3AF"
-                style={[
-                  styles.input,
-                  { color: colors.text, borderColor: colors.border, backgroundColor: isDark ? '#374151' : '#F9FAFB' },
-                ]}
-              />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.label}>Дата по (опц.)</Text>
-              <TextInput
-                value={endDate}
-                onChangeText={setEndDate}
-                placeholder="РРРР-ММ-ДД"
-                placeholderTextColor="#9CA3AF"
-                style={[
-                  styles.input,
-                  { color: colors.text, borderColor: colors.border, backgroundColor: isDark ? '#374151' : '#F9FAFB' },
-                ]}
-              />
-            </View>
+            <DatePickerField
+              label="Дата з (опц.)"
+              value={startDate}
+              onChange={setStartDate}
+              placeholder="Початок"
+              allowClear
+              compact
+              maxDate={endDate || undefined}
+              style={{ flex: 1 }}
+            />
+            <DatePickerField
+              label="Дата по (опц.)"
+              value={endDate}
+              onChange={setEndDate}
+              placeholder="Кінець"
+              allowClear
+              compact
+              minDate={startDate || undefined}
+              style={{ flex: 1 }}
+            />
           </View>
 
           <Text style={[styles.label, { marginTop: 12 }]}>Дія</Text>

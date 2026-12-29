@@ -30,6 +30,7 @@ import { Product } from '../../../types/product';
 import { ScreenHeader } from '../../../components/crm/ScreenHeader';
 import { EmptyState, LoadingState } from '../../../components/crm/CrmUI';
 import { PickerModal } from '../../../components/crm/PickerModal';
+import { DatePickerField } from '../../../components/crm/DatePickerField';
 
 interface SaleItem {
   id: string;
@@ -1430,32 +1431,26 @@ export default function SalesReportScreen() {
 
             {/* Date From / Date To */}
             <View style={styles.rowGap}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.fLabel}>Дата від</Text>
-                <TextInput
-                  value={dateFrom}
-                  onChangeText={handleDateFromChange}
-                  placeholder="РРРР-ММ-ДД"
-                  placeholderTextColor="#9CA3AF"
-                  style={[
-                    styles.input,
-                    { color: colors.text, borderColor: colors.border, backgroundColor: isDark ? '#374151' : '#F9FAFB' },
-                  ]}
-                />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.fLabel}>Дата по</Text>
-                <TextInput
-                  value={dateTo}
-                  onChangeText={handleDateToChange}
-                  placeholder="РРРР-ММ-ДД"
-                  placeholderTextColor="#9CA3AF"
-                  style={[
-                    styles.input,
-                    { color: colors.text, borderColor: colors.border, backgroundColor: isDark ? '#374151' : '#F9FAFB' },
-                  ]}
-                />
-              </View>
+              <DatePickerField
+                label="Дата від"
+                value={dateFrom}
+                onChange={handleDateFromChange}
+                placeholder="Початок"
+                allowClear
+                compact
+                maxDate={dateTo || undefined}
+                style={{ flex: 1 }}
+              />
+              <DatePickerField
+                label="Дата по"
+                value={dateTo}
+                onChange={handleDateToChange}
+                placeholder="Кінець"
+                allowClear
+                compact
+                minDate={dateFrom || undefined}
+                style={{ flex: 1 }}
+              />
             </View>
 
             {/* Групування + Вид продажу */}

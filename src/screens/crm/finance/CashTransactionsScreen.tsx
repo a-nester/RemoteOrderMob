@@ -24,6 +24,7 @@ import { getErrorMessage } from '../../../services/api.client';
 import { Counterparty } from '../../../types/counterparty';
 import { formatDateTime, formatMoney, toIsoDate } from '../../../utils/price.utils';
 import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { DatePickerField } from '../../../components/crm/DatePickerField';
 import { SearchBar } from '../../../components/crm/SearchBar';
 import { DateQuickFilter, getPresetDates } from '../../../components/crm/DateQuickFilter';
 import {
@@ -523,14 +524,10 @@ export default function CashTransactionsScreen({
               onPress={() => setFormCatModal(true)}
             />
 
-            <Text style={[styles.label, { color: colors.text }]}>Дата</Text>
-            <TextInput
+            <DatePickerField
+              label="Дата"
               value={txDate}
-              onChangeText={setTxDate}
-              style={[
-                styles.input,
-                { color: colors.text, borderColor: colors.border, backgroundColor: colors.card },
-              ]}
+              onChange={setTxDate}
             />
 
             <Text style={[styles.label, { color: colors.text, marginTop: 10 }]}>Коментар</Text>

@@ -8,6 +8,7 @@ import { Order, OrderStatus } from "../../models/Order";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAuthStore } from "../../store/auth.store";
+import { DatePickerField } from "../../components/crm/DatePickerField";
 
 interface OrdersArchiveScreenProps {
     onBack: () => void;
@@ -163,20 +164,24 @@ export default function OrdersArchiveScreen({ onBack }: OrdersArchiveScreenProps
             {/* Filters */}
             <View style={styles.filtersContainer}>
                 <View style={styles.dateRow}>
-                     <TextInput 
-                        style={styles.dateInput}
+                     <DatePickerField
                         value={startDate}
-                        onChangeText={setStartDate}
-                        placeholder="YYYY-MM-DD"
-                        placeholderTextColor={colors.text + '50'}
+                        onChange={setStartDate}
+                        placeholder="Від"
+                        allowClear
+                        compact
+                        maxDate={endDate || undefined}
+                        style={{ flex: 1 }}
                      />
-                     <Text style={styles.dateSeparator}>-</Text>
-                     <TextInput 
-                        style={styles.dateInput}
+                     <Text style={styles.dateSeparator}>—</Text>
+                     <DatePickerField
                         value={endDate}
-                        onChangeText={setEndDate}
-                        placeholder="YYYY-MM-DD"
-                        placeholderTextColor={colors.text + '50'}
+                        onChange={setEndDate}
+                        placeholder="До"
+                        allowClear
+                        compact
+                        minDate={startDate || undefined}
+                        style={{ flex: 1 }}
                      />
                 </View>
 

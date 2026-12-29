@@ -4,12 +4,12 @@ import {
   Text,
   TouchableOpacity,
   ScrollView,
-  TextInput,
   StyleSheet,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 import { toIsoDate } from '../../utils/price.utils';
+import { DatePickerField } from './DatePickerField';
 
 export type DatePreset = 'today' | 'week' | 'month' | 'quarter' | 'year' | 'all' | 'custom';
 
@@ -155,40 +155,26 @@ export const DateQuickFilter: React.FC<DateQuickFilterProps> = ({
             { backgroundColor: colors.card, borderColor: colors.border },
           ]}
         >
-          <View style={styles.dateField}>
-            <Text style={[styles.dateLabel, { color: colors.text }]}>Від (РРРР-ММ-ДД)</Text>
-            <TextInput
-              value={startDate}
-              onChangeText={(txt) => onChange(txt, endDate)}
-              placeholder="2026-01-01"
-              placeholderTextColor="#9CA3AF"
-              style={[
-                styles.dateInput,
-                {
-                  color: colors.text,
-                  borderColor: colors.border,
-                  backgroundColor: isDark ? '#374151' : '#F9FAFB',
-                },
-              ]}
-            />
-          </View>
-          <View style={styles.dateField}>
-            <Text style={[styles.dateLabel, { color: colors.text }]}>До (РРРР-ММ-ДД)</Text>
-            <TextInput
-              value={endDate}
-              onChangeText={(txt) => onChange(startDate, txt)}
-              placeholder="2026-12-31"
-              placeholderTextColor="#9CA3AF"
-              style={[
-                styles.dateInput,
-                {
-                  color: colors.text,
-                  borderColor: colors.border,
-                  backgroundColor: isDark ? '#374151' : '#F9FAFB',
-                },
-              ]}
-            />
-          </View>
+          <DatePickerField
+            label="Від"
+            value={startDate}
+            onChange={(iso) => onChange(iso, endDate)}
+            placeholder="Початок"
+            allowClear
+            compact
+            maxDate={endDate || undefined}
+            style={styles.dateField}
+          />
+          <DatePickerField
+            label="До"
+            value={endDate}
+            onChange={(iso) => onChange(startDate, iso)}
+            placeholder="Кінець"
+            allowClear
+            compact
+            minDate={startDate || undefined}
+            style={styles.dateField}
+          />
         </View>
       )}
     </View>

@@ -20,6 +20,7 @@ import { RouteSheet } from '../../../types/routeSheet';
 import { Realization } from '../../../types/realization';
 import { formatDate, formatMoney, toIsoDate } from '../../../utils/price.utils';
 import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { DatePickerField } from '../../../components/crm/DatePickerField';
 import { SearchBar } from '../../../components/crm/SearchBar';
 import { DateQuickFilter, getPresetDates } from '../../../components/crm/DateQuickFilter';
 import { StatusBadge } from '../../../components/crm/StatusBadge';
@@ -293,17 +294,13 @@ export default function RouteSheetsScreen() {
 
           <View style={styles.modalForm}>
             <View style={{ flexDirection: 'row', gap: 8 }}>
-              <View style={{ flex: 1 }}>
-                <Text style={[styles.fieldLabel, { color: colors.text }]}>Дата</Text>
-                <TextInput
-                  value={routeDate}
-                  onChangeText={setRouteDate}
-                  style={[
-                    styles.input,
-                    { color: colors.text, borderColor: colors.border, backgroundColor: colors.card },
-                  ]}
-                />
-              </View>
+              <DatePickerField
+                label="Дата"
+                value={routeDate}
+                onChange={setRouteDate}
+                compact
+                style={{ flex: 1 }}
+              />
               <View style={{ flex: 1.4 }}>
                 <Text style={[styles.fieldLabel, { color: colors.text }]}>Водій</Text>
                 <TextInput

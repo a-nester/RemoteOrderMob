@@ -26,6 +26,7 @@ import { Product } from '../../../types/product';
 import { PriceType } from '../../../types/priceType';
 import { formatDate, formatMoney, toIsoDate } from '../../../utils/price.utils';
 import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { DatePickerField } from '../../../components/crm/DatePickerField';
 import { SelectField, LoadingState } from '../../../components/crm/CrmUI';
 import { PickerModal } from '../../../components/crm/PickerModal';
 import { ProductPickerModal } from '../../../components/crm/ProductPickerModal';
@@ -318,18 +319,10 @@ export default function SupplierReturnFormScreen({
             value={selectedWh?.name}
             onPress={() => setWhModal(true)}
           />
-          <Text style={[styles.label, { color: colors.text }]}>Дата</Text>
-          <TextInput
+          <DatePickerField
+            label="Дата"
             value={date}
-            onChangeText={setDate}
-            style={[
-              styles.input,
-              {
-                color: colors.text,
-                borderColor: colors.border,
-                backgroundColor: isDark ? '#374151' : '#FFFFFF',
-              },
-            ]}
+            onChange={setDate}
           />
           <Text style={[styles.label, { color: colors.text, marginTop: 10 }]}>Коментар</Text>
           <TextInput

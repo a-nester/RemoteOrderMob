@@ -25,6 +25,7 @@ import { Warehouse } from '../../../types/warehouse';
 import { Product } from '../../../types/product';
 import { formatDate, formatMoney, toIsoDate } from '../../../utils/price.utils';
 import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { DatePickerField } from '../../../components/crm/DatePickerField';
 import { DateQuickFilter, getPresetDates } from '../../../components/crm/DateQuickFilter';
 import { StatusBadge } from '../../../components/crm/StatusBadge';
 import {
@@ -356,16 +357,14 @@ export default function StockTransfersScreen() {
               value={warehouses.find((w) => w.id === toWhId)?.name}
               onPress={() => setToPicker(true)}
             />
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              <TextInput
+            <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+              <DatePickerField
                 value={docDate}
-                editable={!isReadOnly}
-                onChangeText={setDocDate}
+                disabled={isReadOnly}
+                onChange={setDocDate}
                 placeholder="Дата"
-                style={[
-                  styles.input,
-                  { flex: 1, color: colors.text, borderColor: colors.border, backgroundColor: colors.card },
-                ]}
+                compact
+                style={{ flex: 1 }}
               />
               <TextInput
                 value={comment}

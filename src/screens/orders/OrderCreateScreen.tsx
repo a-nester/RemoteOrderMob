@@ -7,6 +7,7 @@ import { useOrdersStore } from "../../store/orders.store";
 import { Order, OrderItem, OrderStatus } from "../../models/Order";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { DatePickerField } from "../../components/crm/DatePickerField";
 import { Counterparty } from "../../types/counterparty";
 import * as CounterpartiesDb from "../../db/counterpartiesDb";
 // ...
@@ -521,16 +522,11 @@ export default function OrderCreateScreen({ onBack, onSaveSuccess }: OrderCreate
 
                 {/* Date & Status */}
                 <View style={styles.metaCard}>
-                    <View style={styles.dateFieldRow}>
-                        <Text style={styles.label}>Дата (РРРР-ММ-ДД)</Text>
-                        <TextInput
-                            style={styles.inlineDateInput}
-                            value={draftDateOnly}
-                            onChangeText={(txt) => updateDraftDate(txt)}
-                            placeholder="YYYY-MM-DD"
-                            placeholderTextColor={colors.text + '60'}
-                        />
-                    </View>
+                    <DatePickerField
+                        label="Дата"
+                        value={draftDateOnly}
+                        onChange={(iso) => updateDraftDate(iso)}
+                    />
 
                     {draft.isDraft === 0 && (
                         <View style={{ marginTop: 10 }}>

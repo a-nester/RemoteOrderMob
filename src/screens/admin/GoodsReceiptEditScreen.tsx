@@ -13,6 +13,8 @@ import { PriceType } from '../../types/priceType';
 import { Product } from '../../types/product';
 import ProductsScreen from '../common/ProductsScreen';
 import { Ionicons } from '@expo/vector-icons';
+import { DatePickerField } from '../../components/crm/DatePickerField';
+import { toIsoDate } from '../../utils/price.utils';
 
 interface Props {
     onBack: () => void;
@@ -231,9 +233,13 @@ export default function GoodsReceiptEditScreen({ onBack, receiptId }: Props) {
                         />
                     </View>
                     <View style={styles.inputGroup}>
-                        <Text style={styles.label}>Date</Text>
-                        {/* Simplified Date Display/Edit */}
-                        <Text style={styles.value}>{new Date(doc.date || Date.now()).toLocaleDateString()}</Text>
+                        <DatePickerField
+                            label="Дата"
+                            value={doc.date ? String(doc.date).slice(0, 10) : toIsoDate()}
+                            disabled={!isEditing}
+                            onChange={(iso) => setDoc(prev => ({ ...prev, date: iso }))}
+                            compact
+                        />
                     </View>
                     
                     <TouchableOpacity style={styles.inputGroup} onPress={() => setProviderModal(true)} disabled={!isEditing}>

@@ -35,6 +35,7 @@ import {
   round2,
 } from '../../../utils/vat.utils';
 import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { DatePickerField } from '../../../components/crm/DatePickerField';
 import { SelectField, LoadingState } from '../../../components/crm/CrmUI';
 import { PickerModal } from '../../../components/crm/PickerModal';
 import { ProductPickerModal } from '../../../components/crm/ProductPickerModal';
@@ -432,23 +433,12 @@ export default function RealizationFormScreen({ id, copyFromId }: Props) {
             onPress={() => setWhModal(true)}
           />
 
-          <View style={styles.fieldWrap}>
-            <Text style={[styles.fieldLabel, { color: colors.text }]}>Дата (РРРР-ММ-ДД)</Text>
-            <TextInput
-              value={date}
-              onChangeText={setDate}
-              placeholder="2026-12-13"
-              placeholderTextColor="#9CA3AF"
-              style={[
-                styles.input,
-                {
-                  color: colors.text,
-                  borderColor: colors.border,
-                  backgroundColor: isDark ? '#374151' : '#FFFFFF',
-                },
-              ]}
-            />
-          </View>
+          <DatePickerField
+            label="Дата"
+            value={date}
+            onChange={setDate}
+            style={styles.fieldWrap}
+          />
 
           <View style={styles.fieldWrap}>
             <Text style={[styles.fieldLabel, { color: colors.text }]}>Вид продажу</Text>

@@ -7,6 +7,8 @@ import { getAllPriceTypes } from '../../../db/productsDb';
 import { useProductsStore } from '../../../store/products.store';
 import ProductsScreen from '../../common/ProductsScreen';
 import { priceNoVatToWithVat, priceWithVatToNoVat, round2 } from '../../../utils/vat.utils';
+import { DatePickerField, parseIsoDateParts } from '../../../components/crm/DatePickerField';
+import { toIsoDate } from '../../../utils/price.utils';
 
 interface Props {
     onBack: () => void;
@@ -316,7 +318,16 @@ export default function PriceDocumentEditorScreen({ onBack, documentId }: Props)
                 {/* ... fields ... */}
                 <View style={styles.row}>
                     <Text style={styles.label}>Date:</Text>
-                    <Text style={styles.value}>{date.toLocaleDateString()}</Text>
+                    <DatePickerField
+                        value={toIsoDate(date)}
+                        disabled={!isEditing}
+                        compact
+                        style={{ minWidth: 155 }}
+                        onChange={(iso) => {
+                            const p = parseIsoDateParts(iso);
+                            if (p) setDate(new Date(p.year, p.month, p.day, 12, 0, 0));
+                        }}
+                    />
                 </View>
 
                 {/* Input Method */}
