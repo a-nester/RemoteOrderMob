@@ -23,7 +23,7 @@ import { CounterpartyService } from '../../../services/counterparty.service';
 import { getErrorMessage } from '../../../services/api.client';
 import { Counterparty } from '../../../types/counterparty';
 import { formatDateTime, formatMoney, toIsoDate } from '../../../utils/price.utils';
-import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { ScreenHeader, ModalSafeArea } from '../../../components/crm/ScreenHeader';
 import { DatePickerField } from '../../../components/crm/DatePickerField';
 import { SearchBar } from '../../../components/crm/SearchBar';
 import { DateQuickFilter, getPresetDates } from '../../../components/crm/DateQuickFilter';
@@ -445,7 +445,7 @@ export default function CashTransactionsScreen({
 
       {/* Create / Edit Modal */}
       <Modal visible={formOpen} animationType="slide" onRequestClose={() => setFormOpen(false)}>
-        <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <ModalSafeArea>
           <ScreenHeader
             title={editingId ? 'Редагування ордера' : 'Новий касовий ордер'}
             onBack={() => setFormOpen(false)}
@@ -585,7 +585,7 @@ export default function CashTransactionsScreen({
             onSelect={setTxCpId}
             onClose={() => setFormCpModal(false)}
           />
-        </View>
+        </ModalSafeArea>
       </Modal>
     </View>
   );

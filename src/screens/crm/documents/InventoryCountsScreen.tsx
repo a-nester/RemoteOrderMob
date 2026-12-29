@@ -24,7 +24,7 @@ import { getErrorMessage } from '../../../services/api.client';
 import { Warehouse } from '../../../types/warehouse';
 import { Product } from '../../../types/product';
 import { formatDate, formatMoney, toIsoDate } from '../../../utils/price.utils';
-import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { ScreenHeader, ModalSafeArea } from '../../../components/crm/ScreenHeader';
 import { SearchBar } from '../../../components/crm/SearchBar';
 import { DateQuickFilter, getPresetDates } from '../../../components/crm/DateQuickFilter';
 import { StatusBadge } from '../../../components/crm/StatusBadge';
@@ -397,7 +397,7 @@ export default function InventoryCountsScreen() {
 
       {/* Editor Modal */}
       <Modal visible={modalOpen} animationType="slide" onRequestClose={() => setModalOpen(false)}>
-        <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <ModalSafeArea>
           <ScreenHeader
             title={
               editingDoc ? `Інвентаризація №${editingDoc.number || ''}` : 'Нова інвентаризація'
@@ -539,7 +539,7 @@ export default function InventoryCountsScreen() {
             onAddProduct={handleAddManualProduct}
             onClose={() => setProdPicker(false)}
           />
-        </View>
+        </ModalSafeArea>
       </Modal>
     </View>
   );

@@ -24,7 +24,7 @@ import { getErrorMessage } from '../../../services/api.client';
 import { Warehouse } from '../../../types/warehouse';
 import { Product } from '../../../types/product';
 import { formatDate, formatMoney, toIsoDate } from '../../../utils/price.utils';
-import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { ScreenHeader, ModalSafeArea } from '../../../components/crm/ScreenHeader';
 import { DatePickerField } from '../../../components/crm/DatePickerField';
 import { DateQuickFilter, getPresetDates } from '../../../components/crm/DateQuickFilter';
 import { StatusBadge } from '../../../components/crm/StatusBadge';
@@ -330,7 +330,7 @@ export default function StockTransfersScreen() {
 
       {/* Editor Modal */}
       <Modal visible={modalOpen} animationType="slide" onRequestClose={() => setModalOpen(false)}>
-        <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <ModalSafeArea>
           <ScreenHeader
             title={editingDoc ? `Переміщення №${editingDoc.number || ''}` : 'Нове переміщення'}
             subtitle={formatMoney(totalSum)}
@@ -496,7 +496,7 @@ export default function StockTransfersScreen() {
             onAddProduct={handleAddProduct}
             onClose={() => setProdPicker(false)}
           />
-        </View>
+        </ModalSafeArea>
       </Modal>
     </View>
   );

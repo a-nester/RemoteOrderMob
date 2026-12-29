@@ -1,8 +1,60 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ViewStyle } from 'react-native';
+import React, { createContext, useContext, useMemo } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, ViewStyle, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {
+  EdgeInsets,
+  SafeAreaInsetsContext,
+  initialWindowMetrics,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 import { useTheme } from '../../context/ThemeContext';
+
+/**
+ * Preserves the real window-level safe area insets even inside CrmShell,
+ * where SafeAreaInsetsContext has top=0 because WorkspaceTabStrip already
+ * occupies the top safe area. Full-screen Modals read this context so their
+ * headers never clip behind the iPhone Dynamic Island / status bar.
+ */
+export const WindowSafeAreaContext = createContext<EdgeInsets | null>(null);
+
+export function useWindowSafeAreaInsets(): EdgeInsets {
+  const fromCtx = useContext(WindowSafeAreaContext);
+  const current = useSafeAreaInsets();
+  if (fromCtx) return fromCtx;
+  if (current.top > 0) return current;
+  return initialWindowMetrics?.insets ?? current;
+}
+
+export const ModalSafeArea: React.FC<{
+  children: React.ReactNode;
+  headerBackgroundColor?: string;
+}> = ({ children, headerBackgroundColor }) => {
+  const { colors } = useTheme();
+  const windowInsets = useWindowSafeAreaInsets();
+  const zeroTopInsets = useMemo(() => ({ ...windowInsets, top: 0 }), [windowInsets]);
+  const topPad =
+    windowInsets.top > 0
+      ? windowInsets.top
+      : Platform.OS === 'ios'
+      ? 54
+      : 0;
+
+  return (
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: headerBackgroundColor ?? colors.card,
+        paddingTop: topPad,
+      }}
+    >
+      <SafeAreaInsetsContext.Provider value={zeroTopInsets}>
+        <View style={{ flex: 1, backgroundColor: colors.background }}>
+          {children}
+        </View>
+      </SafeAreaInsetsContext.Provider>
+    </View>
+  );
+};
 
 export interface HeaderAction {
   icon: keyof typeof Ionicons.glyphMap;

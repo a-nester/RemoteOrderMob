@@ -8,6 +8,7 @@ import { Order, OrderItem, OrderStatus } from "../../models/Order";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { DatePickerField } from "../../components/crm/DatePickerField";
+import { ModalSafeArea } from "../../components/crm/ScreenHeader";
 import { Counterparty } from "../../types/counterparty";
 import * as CounterpartiesDb from "../../db/counterpartiesDb";
 // ...
@@ -448,7 +449,8 @@ export default function OrderCreateScreen({ onBack, onSaveSuccess }: OrderCreate
 
                 {/* Client Selection Modal */}
                 <Modal visible={clientModalVisible} animationType="slide">
-                    <SafeAreaView style={styles.modalContainer} edges={['top', 'left', 'right']}>
+                    <ModalSafeArea>
+                    <View style={styles.modalContainer}>
                         <View style={styles.modalHeader}>
                              <TextInput
                                 style={styles.searchInput}
@@ -474,7 +476,8 @@ export default function OrderCreateScreen({ onBack, onSaveSuccess }: OrderCreate
                                 </TouchableOpacity>
                             )}
                         />
-                    </SafeAreaView>
+                    </View>
+                    </ModalSafeArea>
                 </Modal>
             </View>
         );
@@ -647,7 +650,8 @@ export default function OrderCreateScreen({ onBack, onSaveSuccess }: OrderCreate
 
             {/* Client Selection Modal */}
             <Modal visible={clientModalVisible} animationType="slide">
-                <SafeAreaView style={styles.modalContainer} edges={['top', 'left', 'right']}>
+                <ModalSafeArea>
+                <View style={styles.modalContainer}>
                     <View style={styles.modalHeader}>
                             <TextInput
                                 style={styles.searchInput}
@@ -673,12 +677,14 @@ export default function OrderCreateScreen({ onBack, onSaveSuccess }: OrderCreate
                             </TouchableOpacity>
                         )}
                     />
-                </SafeAreaView>
+                </View>
+                </ModalSafeArea>
             </Modal>
 
             {/* Product Selection Modal */}
             <Modal visible={productModalVisible} animationType="slide">
-                 <SafeAreaView style={styles.modalContainer} edges={['top', 'left', 'right']}>
+                 <ModalSafeArea>
+                 <View style={styles.modalContainer}>
                         <View style={styles.modalHeader}>
                              <TextInput 
                                 style={styles.searchInput}
@@ -801,7 +807,8 @@ export default function OrderCreateScreen({ onBack, onSaveSuccess }: OrderCreate
                                 );
                             }}
                         />
-                </SafeAreaView>
+                </View>
+                </ModalSafeArea>
             </Modal>
 
             {/* Quantity & Price Modal (Add or Edit existing item) */}

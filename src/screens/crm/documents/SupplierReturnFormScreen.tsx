@@ -25,7 +25,7 @@ import { Warehouse } from '../../../types/warehouse';
 import { Product } from '../../../types/product';
 import { PriceType } from '../../../types/priceType';
 import { formatDate, formatMoney, toIsoDate } from '../../../utils/price.utils';
-import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { ScreenHeader, ModalSafeArea } from '../../../components/crm/ScreenHeader';
 import { DatePickerField } from '../../../components/crm/DatePickerField';
 import { SelectField, LoadingState } from '../../../components/crm/CrmUI';
 import { PickerModal } from '../../../components/crm/PickerModal';
@@ -449,7 +449,7 @@ export default function SupplierReturnFormScreen({
 
       {/* Import from Posted Buyer Returns Modal */}
       <Modal visible={importModal} animationType="slide" onRequestClose={() => setImportModal(false)}>
-        <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <ModalSafeArea>
           <ScreenHeader
             title="Імпорт з повернень покупців"
             subtitle={`Обрано: ${selectedBrIds.length}`}
@@ -512,7 +512,7 @@ export default function SupplierReturnFormScreen({
               </Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </ModalSafeArea>
       </Modal>
     </View>
   );

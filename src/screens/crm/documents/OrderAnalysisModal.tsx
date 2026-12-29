@@ -15,7 +15,7 @@ import { getErrorMessage } from '../../../services/api.client';
 import { Order } from '../../../models/Order';
 import { Product } from '../../../types/product';
 import { formatMoney } from '../../../utils/price.utils';
-import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { ScreenHeader, ModalSafeArea } from '../../../components/crm/ScreenHeader';
 import { SearchBar } from '../../../components/crm/SearchBar';
 import { DateQuickFilter, getPresetDates } from '../../../components/crm/DateQuickFilter';
 import { KpiCard, LoadingState, EmptyState } from '../../../components/crm/CrmUI';
@@ -125,11 +125,14 @@ export const OrderAnalysisModal: React.FC<{ visible: boolean; onClose: () => voi
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <ModalSafeArea>
         <ScreenHeader
           title="Аналіз замовлень"
           onBack={onClose}
-          actions={[{ icon: 'refresh-outline', onPress: loadData }]}
+          actions={[
+            { icon: 'refresh-outline', onPress: loadData },
+            { icon: 'close', onPress: onClose },
+          ]}
         />
 
         <View style={styles.controls}>
@@ -211,7 +214,7 @@ export const OrderAnalysisModal: React.FC<{ visible: boolean; onClose: () => voi
             )}
           />
         )}
-      </View>
+      </ModalSafeArea>
     </Modal>
   );
 };

@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
+import { ModalSafeArea } from './ScreenHeader';
 import { Product } from '../../types/product';
 import { ActiveClientDiscount } from '../../types/clientPriceDocument';
 import { OrganizationService } from '../../services/organization.service';
@@ -143,7 +144,7 @@ export const ProductPickerModal: React.FC<ProductPickerModalProps> = ({
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <ModalSafeArea>
         <View
           style={[
             styles.header,
@@ -409,7 +410,7 @@ export const ProductPickerModal: React.FC<ProductPickerModalProps> = ({
             </View>
           </KeyboardAvoidingView>
         </Modal>
-      </View>
+      </ModalSafeArea>
     </Modal>
   );
 };

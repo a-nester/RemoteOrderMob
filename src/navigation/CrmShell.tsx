@@ -26,7 +26,7 @@ import {
   WorkspaceTab,
   getRouteTabKey,
 } from './crmNavigation';
-import { ScreenHeader } from '../components/crm/ScreenHeader';
+import { ScreenHeader, WindowSafeAreaContext } from '../components/crm/ScreenHeader';
 import { WorkspaceTabStrip, QuickLaunchItem } from '../components/crm/WorkspaceTabStrip';
 
 // Existing mobile screens (preserving offline SQLite flows)
@@ -1066,6 +1066,7 @@ export default function CrmShell() {
   const isHomeActive = activeWorkspaceTabId === HOME_TAB_ID;
 
   return (
+    <WindowSafeAreaContext.Provider value={insets}>
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       {/* Top 1C / Browser-style Workspace Tab Strip */}
       <WorkspaceTabStrip
@@ -1160,6 +1161,7 @@ export default function CrmShell() {
         </View>
       </SafeAreaInsetsContext.Provider>
     </View>
+    </WindowSafeAreaContext.Provider>
   );
 }
 

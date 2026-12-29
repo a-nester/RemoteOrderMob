@@ -25,7 +25,7 @@ import { Warehouse } from '../../../types/warehouse';
 import { Territory } from '../../../types/territory';
 import { PriceType } from '../../../types/priceType';
 import { Counterparty } from '../../../types/counterparty';
-import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { ScreenHeader, ModalSafeArea } from '../../../components/crm/ScreenHeader';
 import { StatusBadge } from '../../../components/crm/StatusBadge';
 import {
   EmptyState,
@@ -237,7 +237,7 @@ export default function UsersListScreen() {
 
       {/* User Form Modal */}
       <Modal visible={modalOpen} animationType="slide" onRequestClose={() => setModalOpen(false)}>
-        <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <ModalSafeArea>
           <ScreenHeader
             title={editingId ? 'Редагування користувача' : 'Новий користувач'}
             onBack={() => setModalOpen(false)}
@@ -440,7 +440,7 @@ export default function UsersListScreen() {
             onSelectMultiple={setVisiblePriceTypes}
             onClose={() => setMultiPtPicker(false)}
           />
-        </View>
+        </ModalSafeArea>
       </Modal>
     </View>
   );

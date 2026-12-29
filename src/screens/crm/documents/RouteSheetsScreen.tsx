@@ -19,7 +19,7 @@ import { getErrorMessage } from '../../../services/api.client';
 import { RouteSheet } from '../../../types/routeSheet';
 import { Realization } from '../../../types/realization';
 import { formatDate, formatMoney, toIsoDate } from '../../../utils/price.utils';
-import { ScreenHeader } from '../../../components/crm/ScreenHeader';
+import { ScreenHeader, ModalSafeArea } from '../../../components/crm/ScreenHeader';
 import { DatePickerField } from '../../../components/crm/DatePickerField';
 import { SearchBar } from '../../../components/crm/SearchBar';
 import { DateQuickFilter, getPresetDates } from '../../../components/crm/DateQuickFilter';
@@ -285,7 +285,7 @@ export default function RouteSheetsScreen() {
 
       {/* Create/Edit Route Sheet Modal */}
       <Modal visible={modalVisible} animationType="slide" onRequestClose={() => setModalVisible(false)}>
-        <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <ModalSafeArea>
           <ScreenHeader
             title={editingId ? 'Редагування маршруту' : 'Новий маршрутний лист'}
             subtitle={`Обрано: ${selectedCount} • Оплати: ${formatMoney(selectedPaymentTotal)}`}
@@ -427,7 +427,7 @@ export default function RouteSheetsScreen() {
               </Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </ModalSafeArea>
       </Modal>
     </View>
   );
